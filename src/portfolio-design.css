@@ -179,7 +179,7 @@ body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 Paperlog
 a.archive-row:is(:hover, :focus-visible) { color: white; background: var(--accent); box-shadow: inset 4px 0 #8cbce6; }
 a.archive-row:is(:hover, :focus-visible) span { color: inherit; }
 a.archive-row:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .22em; }
-.qa-page .qa-list { max-width: 810px; }
+.qa-page .qa-intro, .qa-page .qa-list, .qa-page .qa-markdown { max-width: none; }
 .qa-page .qa-question { grid-template-columns: minmax(0, 1fr) 28px; gap: 10px; padding: 17px 8px; font: 600 16px/1.65 Paperlogy, sans-serif; }
 .qa-page .qa-number { display: none; }
 .qa-page .qa-symbol { color: var(--accent); }
@@ -278,4 +278,48 @@ a.archive-row:is(:hover, :focus-visible) strong { text-decoration: underline; te
   .work-detail .work-markdown { font-size: 15px; }
   .work-detail .work-markdown h3 { font-size: 19px; }
   .work-detail .work-markdown h4 { font-size: 17px; }
+}
+
+/* Larger reading type on desktop; retain original mobile typography. */
+@media (min-width: 761px) {
+body { font: 400 17px/1.65 Paperlogy, sans-serif; }
+.site-header .logo { font: 800 16px Paperlogy, sans-serif; }
+.site-header nav a { font: 400 15px Paperlogy, sans-serif; }
+.home-role { font-size: 15px; }
+.home-label { font-size: 14px; }
+.home-description { font-size: clamp(17px, 1.55vw, 21px); }
+.home-contact { font-size: 16px; }
+.home-copy-status { font-size: 14px; }
+.home-scroll { font-size: 14px; }
+.home-section-head a, .home-section-head span { font-size: 15px; }
+.home-job-identity p { font-size: 15px; }
+.home-job .career-tags li, .work-detail .career-tags li { font-size: 14px; }
+.home-work p { font-size: 15px; }
+.home-more span { font-size: 15px; }
+.home-footer { font: 400 15px Paperlogy, sans-serif; }
+.all-works-page .all-works-label, .qa-page .qa-label, .work-detail .work-detail-back, .work-detail .work-detail-breadcrumb { font: 600 14px Paperlogy, sans-serif; }
+.all-works-page .all-works-filters button { font: 400 15px Paperlogy, sans-serif; }
+.archive-row span { font-size: 15px; }
+.qa-page .qa-question { font: 600 17px/1.65 Paperlogy, sans-serif; }
+.work-detail .work-detail-meta dt { font-size: 14px; }
+.work-editorial-project { font-size: 14px; }
+.work-editorial-intro .work-detail-meta dd { font-size: 17px; }
+.work-detail .work-markdown { font-size: 18px; }
+.work-detail .work-markdown h3 { font-size: 22px; }
+.work-detail .work-markdown h4 { font-size: 20px; }
+.qa-page .qa-description,
+.all-works-page .all-works-description { font-size: 16px; }
+.qa-page .qa-markdown { font-size: 17px; }
+.work-detail .work-toc-desktop button,
+.work-detail .work-toc-mobile button { font-size: 14px; }
+.work-detail .work-toc-desktop p,
+.work-detail .work-toc-mobile summary { font-size: 13px; }
+.work-detail .work-detail-meta dd { font-size: 17px; }
+.work-detail .markdown-image figcaption { font-size: 14px; }
+}
+
+/* Q&A answers use a readable 16–18px scale. */
+.qa-page .qa-markdown { font-size: 16px; }
+@media (min-width: 761px) {
+  .qa-page .qa-markdown { font-size: 18px; }
 }
