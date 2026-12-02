@@ -26,6 +26,7 @@ export default function WorkDetailPage({ route }: { route: string }) {
         </main>
       </>
     );
+  const artwork = work.heroImage || work.thumbnail;
   return (
     <>
       <SiteHeader active="works" />
@@ -59,10 +60,10 @@ export default function WorkDetailPage({ route }: { route: string }) {
               </dl>
             )}
           </header>
-          {work.heroImage && (
+          {artwork && (
             <img
               className="work-detail-hero"
-              src={assetUrl(work.heroImage)}
+              src={assetUrl(artwork)}
               alt={work.heroImageAlt ?? work.title}
             />
           )}

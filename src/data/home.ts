@@ -120,7 +120,6 @@ export const projectSection = {
 // 프로젝트명·제목·유형·썸네일은 Archive에서 자동으로 가져옵니다.
 export const selectedWorks = [
   { workId: "quest-arbeit" },
-  { workId: "collection-content" },
   { workId: "quest-flow" },
   { workId: "kingdom" },
 ];

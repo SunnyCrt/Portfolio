@@ -12,14 +12,14 @@
   margin: 0 0 22px;
   color: #6e89a4;
   font:
-    600 11px Manrope,
+    600 11px Paperlogy,
     sans-serif;
   letter-spacing: 0.17em;
 }
 .all-works-intro h1 {
   margin: 0;
   font:
-    700 clamp(40px, 5.2vw, 76px)/1.12 Manrope,
+    700 clamp(40px, 5.2vw, 76px)/1.12 Paperlogy,
     sans-serif;
   letter-spacing: -0.065em;
   overflow-wrap: anywhere;
@@ -100,7 +100,7 @@
   padding: 24px;
   text-align: center;
   font:
-    600 clamp(12px, 2vw, 22px) Manrope,
+    600 clamp(12px, 2vw, 22px) Paperlogy,
     sans-serif;
 }
 .all-works-project {

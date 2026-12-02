@@ -1,4 +1,3 @@
-import { assetUrl } from "../utils/assetUrl";
 import { useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 import { works, worksPage, workTypes, type WorkType } from "../data/works";
@@ -19,7 +18,7 @@ export default function WorksPage() {
         <div className="shell">
           <div className="all-works-intro">
             <p className="all-works-label">{worksPage.label}</p>
-            <h1>{worksPage.title}</h1>
+            <h1>전체 작업</h1>
             <p className="all-works-description">{worksPage.description}</p>
           </div>
           <div className="all-works-layout">
@@ -30,7 +29,7 @@ export default function WorksPage() {
             >
               {(["ALL", ...workTypes] as const).map((type) => (
                 <button
-                  key={type}
+                  key={type === "ALL" ? "전체" : type}
                   type="button"
                   aria-pressed={filter === type}
                   aria-controls="all-works-list"
@@ -41,35 +40,21 @@ export default function WorksPage() {
               ))}
             </div>
             <div>
-              <p className="all-works-count" role="status">
-                {filter} · {visible.length}개 작업
-              </p>
               <div id="all-works-list" className="all-works-list">
+                <div className="archive-row archive-labels" aria-hidden="true">
+                  <span>프로젝트</span><span>작업</span><span>분야</span><span>연도</span>
+                </div>
                 {visible.map((work) => (
                   <a
                     href={`#/works/${encodeURIComponent(work.id)}`}
-                    className="all-works-card"
+                    className="archive-row"
                     key={work.id}
                     data-work-id={work.id}
                   >
-                    <div className="all-works-thumbnail">
-                      {work.thumbnail ? (
-                        <img
-                          src={assetUrl(work.thumbnail)}
-                          alt={work.title + " 썸네일"}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span aria-hidden="true">{work.project}</span>
-                      )}
-                    </div>
-                    <p className="all-works-project">{work.project}</p>
-                    <h2>{work.title}</h2>
-                    <ul className="career-tags" aria-label="업무 유형">
-                      {work.types.map((type) => (
-                        <li key={type}>{type}</li>
-                      ))}
-                    </ul>
+                    <span>{work.project}</span>
+                    <strong>{work.title}</strong>
+                    <span>{work.types.join(" · ")}</span>
+                    <span>{work.details?.find((fact) => fact.label === "작업 연도")?.value}</span>
                   </a>
                 ))}
                 {visible.length === 0 && (

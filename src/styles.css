@@ -14,7 +14,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  font-family: "DM Sans", "Noto Sans KR", sans-serif;
+  font-family: Paperlogy, sans-serif;
 }
 a {
   color: inherit;
@@ -33,7 +33,7 @@ header {
   border-bottom: 1px solid #d5dce0;
 }
 .logo {
-  font-family: Manrope, sans-serif;
+  font-family: Paperlogy, sans-serif;
   font-weight: 800;
   letter-spacing: -0.055em;
   font-size: 21px;
@@ -45,7 +45,7 @@ nav {
   display: flex;
   gap: 37px;
   font:
-    600 11px Manrope,
+    600 11px Paperlogy,
     sans-serif;
   letter-spacing: 0.11em;
 }
@@ -67,7 +67,7 @@ nav a.active {
 }
 .eyebrow {
   font:
-    700 11px Manrope,
+    700 11px Paperlogy,
     sans-serif;
   letter-spacing: 0.24em;
   color: #7089ac;
@@ -84,7 +84,7 @@ nav a.active {
 }
 .hero h1 {
   font:
-    700 clamp(58px, 7vw, 110px)/1.03 Manrope,
+    700 clamp(58px, 7vw, 110px)/1.03 Paperlogy,
     sans-serif;
   letter-spacing: -0.09em;
   margin: 50px 0 45px;
@@ -146,7 +146,7 @@ nav a.active {
   box-shadow: 18px 24px 35px #9baab422;
 }
 .art-inner div {
-  font: 700 44px/1.08 Manrope;
+  font: 700 44px/1.08 Paperlogy;
   letter-spacing: -0.075em;
   color: #f8faf9;
   transform: rotate(7deg);
@@ -157,7 +157,7 @@ nav a.active {
   bottom: 19px;
   right: 19px;
   z-index: 2;
-  font: 10px Manrope;
+  font: 10px Paperlogy;
   letter-spacing: 0.15em;
   color: #5d7284;
 }
@@ -166,7 +166,7 @@ nav a.active {
   gap: 30px;
   align-items: center;
   margin-top: 48px;
-  font: 700 11px Manrope;
+  font: 700 11px Paperlogy;
   letter-spacing: 0.13em;
 }
 .hero-foot .link {
@@ -184,12 +184,12 @@ nav a.active {
   margin-bottom: 34px;
 }
 .section-head h2 {
-  font: 700 clamp(38px, 4.2vw, 62px) Manrope;
+  font: 700 clamp(38px, 4.2vw, 62px) Paperlogy;
   letter-spacing: -0.07em;
   margin: 9px 0 0;
 }
 .section-head small {
-  font: 600 11px Manrope;
+  font: 600 11px Paperlogy;
   letter-spacing: 0.17em;
   color: #8294a6;
 }
@@ -210,7 +210,7 @@ nav a.active {
   border: 0;
 }
 .career-item .num {
-  font: 700 11px Manrope;
+  font: 700 11px Paperlogy;
   color: #8da2b5;
 }
 .career-item h3 {
@@ -223,7 +223,7 @@ nav a.active {
   color: #63717c;
 }
 .career-item .date {
-  font: 600 10px Manrope;
+  font: 600 10px Paperlogy;
   color: #95a0aa;
   margin-top: 27px;
 }
@@ -284,7 +284,7 @@ nav a.active {
   inset: 0;
   display: grid;
   place-items: center;
-  font: 800 48px Manrope;
+  font: 800 48px Paperlogy;
   letter-spacing: -0.08em;
   color: #ffffffa8;
   transform: rotate(-8deg);
@@ -298,7 +298,7 @@ nav a.active {
   justify-content: space-between;
   margin-top: 19px;
   color: #7b8996;
-  font: 600 10px Manrope;
+  font: 600 10px Paperlogy;
   letter-spacing: 0.09em;
 }
 .work h3 {
@@ -331,7 +331,7 @@ nav a.active {
   align-items: start;
 }
 .end-card h3 {
-  font: 700 23px Manrope;
+  font: 700 23px Paperlogy;
   letter-spacing: -0.04em;
   margin: 0 0 12px;
 }
@@ -346,7 +346,7 @@ nav a.active {
 footer {
   display: flex;
   justify-content: space-between;
-  font: 600 10px Manrope;
+  font: 600 10px Paperlogy;
   letter-spacing: 0.13em;
   color: #9babb7;
   margin-top: 75px;
@@ -459,7 +459,7 @@ nav a.active {
   left: 28px;
   top: 28px;
   color: #b2c6d5;
-  font: 600 10px Manrope;
+  font: 600 10px Paperlogy;
   letter-spacing: 0.22em;
 }
 .diagram-footer {
@@ -471,7 +471,7 @@ nav a.active {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font: 600 9px Manrope;
+  font: 600 9px Paperlogy;
   letter-spacing: 0.12em;
   color: #8ca7b8;
 }
@@ -539,7 +539,7 @@ footer {
   align-items: center;
   justify-content: center;
   color: #b6d0df;
-  font: 700 12px Manrope;
+  font: 700 12px Paperlogy;
   letter-spacing: 0.06em;
   border-radius: 12px;
 }
@@ -969,7 +969,7 @@ div[id] {
 }
 .contact-label {
   font:
-    600 10px Manrope,
+    600 10px Paperlogy,
     sans-serif;
   letter-spacing: 0.16em;
   color: #8abee2;
@@ -1155,7 +1155,7 @@ body {
   gap: 37px;
   white-space: nowrap;
   letter-spacing: 0.01em;
-  font-family: "Noto Sans KR", "DM Sans", sans-serif;
+  font-family: Paperlogy, sans-serif;
   font-size: 12px;
 }
 .site-header nav a {
@@ -1356,7 +1356,7 @@ body {
   align-items: center;
   gap: 14px;
   color: #acc6d5;
-  font: 500 11px Manrope, sans-serif;
+  font: 500 11px Paperlogy, sans-serif;
   letter-spacing: 0.13em;
   text-align: center;
   pointer-events: none;

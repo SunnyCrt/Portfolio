@@ -1,14 +1,14 @@
 import { assetUrl } from "../utils/assetUrl";
 import { primaryPersonalHref } from "../data/personalProjects";
-import GameCollage from "../components/GameCollage";
+import { personalProjects } from "../data/personalProjects";
+import { works } from "../data/works";
 import SiteHeader from "../components/SiteHeader";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   introduction,
   contact,
   careerSection,
   careers,
-  projectSection,
   projects,
 } from "../data/home";
 export default function HomePage() {
@@ -31,226 +31,71 @@ export default function HomePage() {
     }
     copyTimer.current = setTimeout(() => setCopyStatus(""), 4000);
   }
-  // Fade the entire introduction background in response to scrolling.
-  // The career section uses the same live color at its upper edge, avoiding
-  // a visible seam even when the viewport is resized mid-transition.
-  useEffect(() => {
-    const topDark = document.querySelector<HTMLElement>(".top-dark");
-    const career = document.querySelector<HTMLElement>(".career");
-    if (!topDark || !career) return;
-
-    let frame = 0;
-    const dark = [11, 16, 23];
-    const light = [248, 251, 252];
-    const updateBackground = () => {
-      frame = 0;
-      const careerTop = career.getBoundingClientRect().top + window.scrollY;
-      // Start at the top of the page; use most of the space before the
-      // Experience heading rather than completing after a tiny scroll.
-      const end = Math.max(1, careerTop - window.innerHeight * 0.3);
-      const progress = Math.min(1, Math.max(0, window.scrollY / end));
-      const eased = progress * progress * (3 - 2 * progress);
-      const color = `rgb(${dark
-        .map((value, i) => Math.round(value + (light[i] - value) * eased))
-        .join(", ")})`;
-      topDark.style.setProperty("--scroll-background", color);
-      career.style.setProperty("--scroll-background", color);
-    };
-    const scheduleBackground = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateBackground);
-    };
-    window.addEventListener("scroll", scheduleBackground, { passive: true });
-    window.addEventListener("resize", scheduleBackground);
-    updateBackground();
-    return () => {
-      window.removeEventListener("scroll", scheduleBackground);
-      window.removeEventListener("resize", scheduleBackground);
-      window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-
   return (
     <>
-      <a className="skip-link" href="#works">
-        본문으로 건너뛰기
-      </a>
+      <a className="skip-link" href="#works">본문으로 건너뛰기</a>
       <SiteHeader active="home" />
-      <main>
-        <div className="top-dark">
-          <div className="shell">
-            <div id="home">
-              <section className="hero">
-                <div className="hero-intro">
-                  <div className="eyebrow">{introduction.eyebrow}</div>
-                  <h1>
-                    {introduction.titleLines.map((line, index) => (
-                      <span className="hero-title-line" key={index}>
-                        {line.accent ? <em>{line.text}</em> : line.text}
-                      </span>
-                    ))}
-                  </h1>
-                  <div className="ko">{introduction.role}</div>
-                  <p className="sub">
-                    {introduction.descriptionLines.map((line, index) => (
-                      <Fragment key={index}>
-                        {index > 0 && <br />}
-                        {line}
-                      </Fragment>
-                    ))}
-                  </p>
-                  <div className="hero-contact" aria-label="CONTACT">
-                    <div className="contact-label">CONTACT</div>
-                    <div className="contact-row">
-                      {contact.name && <><span className="contact-name">{contact.name}</span><span className="contact-separator" aria-hidden="true">·</span></>}
-                      <span className="contact-email">{contact.email}</span>
-                      <button
-                        className="contact-copy"
-                        type="button"
-                        onClick={copyEmail}
-                        disabled={!contact.email}
-                        aria-label="이메일 주소 복사"
-                        title="이메일 주소 복사"
-                      >
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          aria-hidden="true"
-                        >
-                          <rect x="8" y="8" width="12" height="13" rx="2" />
-                          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
-                        </svg>
-                      </button>
-                    </div>
-                    <div
-                      className="contact-status"
-                      role="status"
-                      aria-live="polite"
-                    >
-                      {copyStatus}
-                    </div>
-                  </div>
-                  <div className="hero-foot">
-                    <a className="link" href="#/works">
-                      {introduction.worksLinkText}
-                    </a>
-                  </div>
-                </div>
-                <GameCollage />
-                <span className="hero-scroll-indicator">
-                  <span>{introduction.scrollHint}</span>
-                </span>
-              </section>
-            </div>
+      <main className="shell portfolio-home">
+        <section className="home-intro" id="home">
+          <div className="home-role">
+            <p className="home-label">GAME CONTENT DESIGNER</p>
+            <p>{introduction.role}</p>
           </div>
-          <div className="transition-space" aria-hidden="true"></div>
-        </div>
-        <section className="career" id="career">
-          <div className="shell">
-            <div className="section-head">
+          <div>
+            <h1>이야기와 시스템을<br />플레이로 연결합니다.</h1>
+            <p className="home-description">{introduction.descriptionLines.join(" ")}</p>
+            <div className="home-contact">
+              <p className="home-label">CONTACT</p>
               <div>
-                <small>{careerSection.eyebrow}</small>
-                <h2>{careerSection.title}</h2>
+                <strong>{contact.name}</strong>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <button type="button" onClick={copyEmail} disabled={!contact.email}>복사</button>
               </div>
-              <small>{careerSection.period}</small>
-            </div>
-            <div className="career-list">
-              {careers.map((career, index) => (
-                <div className="career-item" key={career.id}>
-                  <span className="num">
-                    {career.number ||
-                      `${String(index + 1).padStart(2, "0")} / ${String(careers.length).padStart(2, "0")}`}
-                  </span>
-                  <div className="game-icon" aria-hidden="true">
-                    {career.iconImage ? (
-                      <img src={assetUrl(career.iconImage)} alt="" />
-                    ) : (
-                      career.icon
-                    )}
-                  </div>
-                  <h3>{career.title}</h3>
-                  <div className="company">{career.company}</div>
-                  <ul className="career-tags" aria-label="담당 업무 유형">
-                    {career.workTypes.map((type) => (
-                      <li key={type}>{type}</li>
-                    ))}
-                  </ul>
-                  <div className="date">{career.period}</div>
-                  <div className="career-responsibilities">
-                    <h4>{careerSection.responsibilitiesLabel}</h4>
-                    <ul>
-                      {career.responsibilities.map((task, taskIndex) => (
-                        <li key={taskIndex}>{task}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
+              <p className="home-copy-status" role="status">{copyStatus}</p>
             </div>
           </div>
+          <a className="home-scroll" href="#career">스크롤해서 더 보기</a>
         </section>
-        <section className="works" id="works">
-          <div className="shell">
-            <div className="section-head">
-              <div>
-                <small>{projectSection.eyebrow}</small>
-                <h2>{projectSection.title}</h2>
+        <section className="home-section" id="career">
+          <div className="home-section-head"><h2>경력</h2><span>{careerSection.period}</span></div>
+          {careers.map((job) => (
+            <article className="home-job" key={job.id}>
+              <div className="home-job-identity">
+                <div className="home-game-icon" aria-hidden="true">
+                  {job.iconImage ? <img src={assetUrl(job.iconImage)} alt="" loading="lazy" /> : job.icon}
+                </div>
+                <div><h3>{job.title}</h3><p>{job.company} <span>{job.period}</span></p></div>
               </div>
-              <small>
-                <a href="#/works">{projectSection.allWorksText}</a>
-              </small>
-            </div>
-            <div className="works-grid" id="works-grid">
-              {projects.map((project, index) => (
-                <a className="work" key={project.id} href={`#/works/${encodeURIComponent(project.id)}`}>
-                  <div className="work-image selected-work-thumbnail">
-                    {project.thumbnail && <img src={assetUrl(project.thumbnail)} alt={project.title + " 썸네일"} loading="lazy" />}
-                  </div>
-                  <div className="work-meta">
-                    <span>{project.game}</span>
-                    <span>{String(index + 1).padStart(2, "0")} ↗</span>
-                  </div>
+              <div>
+                <ul className="career-tags" aria-label="담당 업무 유형">{job.workTypes.map((type) => <li key={type}>{type}</li>)}</ul>
+                <ul className="home-tasks" aria-label={careerSection.responsibilitiesLabel}>{job.responsibilities.map((task) => <li key={task}>{task}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </section>
+        <section className="home-section" id="works">
+          <div className="home-section-head"><h2>주요 작업</h2><a href="#/works">전체 작업</a></div>
+          <div className="home-selected" id="works-grid">
+            {projects.map((project) => {
+              const year = works.find((work) => work.id === project.id)?.details?.find((fact) => fact.label === "작업 연도")?.value;
+              return (
+                <a className="home-work" key={project.id} href={`#/works/${encodeURIComponent(project.id)}`}>
+                  {project.thumbnail && <img src={assetUrl(project.thumbnail)} alt="" loading="lazy" />}
+                  <p>{project.game}{year && ` · ${year}`}</p>
                   <h3>{project.title}</h3>
-                  <ul className="career-tags" aria-label="업무 유형">{project.types.map(type => <li key={type}>{type}</li>)}</ul>
                 </a>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </section>
-        <section className="end" id="personal">
-          <div className="shell">
-            <div className="section-head">
-              <div>
-                <small>03 / BEYOND</small>
-                <h2>Explore More</h2>
-              </div>
-            </div>
-            <div className="end-grid">
-              <a className="end-card" href={primaryPersonalHref}>
-                <div>
-                  <h3>Personal Project</h3>
-                  <p>개인 프로젝트 기획 및 개발 과정에 대한 기록</p>
-                </div>
-                <span>↗</span>
-              </a>
-              <a className="end-card" id="qa" href="#/qa">
-                <div>
-                  <h3>Q&A</h3>
-                  <p>업무 경험에 대한 여러 질문과 답변</p>
-                </div>
-                <span>↗</span>
-              </a>
-            </div>
-            <footer>
-              <span>PORTFOLIO © 2026</span>
-              <a href="#home">BACK TO TOP ↑</a>
-            </footer>
-          </div>
+        <section className="home-more" id="personal" aria-label="더 보기">
+          <a href={primaryPersonalHref}><span>개인 프로젝트</span><strong>{personalProjects[0]?.title}</strong></a>
+          <a href="#/qa" id="qa"><span>Q&amp;A</span><strong>질문과 답변</strong></a>
         </section>
+        <footer className="home-footer">
+          <strong>{contact.name}</strong>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </footer>
       </main>
     </>
   );

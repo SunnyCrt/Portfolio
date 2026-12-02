@@ -9,7 +9,6 @@ export default function SiteHeader({ active = "home" }: { active?: string }) {
       <div className="site-header-inner shell">
         <a className="logo" href="#home" onClick={scrollHomeToTop} aria-label="첫 화면으로 이동">
           {navigation.logo}
-          <span>{navigation.logoAccent}</span>
         </a>
         <nav aria-label="주요 메뉴">
           {navigation.items.map(({ id, label, href }) => (

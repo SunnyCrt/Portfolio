@@ -13,14 +13,14 @@
   margin: 0 0 22px;
   color: #6e89a4;
   font:
-    600 11px Manrope,
+    600 11px Paperlogy,
     sans-serif;
   letter-spacing: 0.17em;
 }
 .qa-intro h1 {
   margin: 0;
   font:
-    700 clamp(40px, 5.2vw, 76px)/1.12 Manrope,
+    700 clamp(40px, 5.2vw, 76px)/1.12 Paperlogy,
     sans-serif;
   letter-spacing: -0.065em;
   overflow-wrap: anywhere;
@@ -55,8 +55,7 @@
   background: transparent;
   color: inherit;
   font:
-    600 18px/1.65 "DM Sans",
-    "Noto Sans KR",
+    600 18px/1.65 Paperlogy,
     sans-serif;
   letter-spacing: -0.025em;
   cursor: pointer;
@@ -73,14 +72,14 @@
 }
 .qa-number {
   font:
-    600 11px Manrope,
+    600 11px Paperlogy,
     sans-serif;
   color: #7896b0;
   letter-spacing: 0.08em;
 }
 .qa-symbol {
   font:
-    400 24px/1 Manrope,
+    400 24px/1 Paperlogy,
     sans-serif;
   text-align: center;
   color: #6983ad;
@@ -161,7 +160,7 @@
 .qa-footer {
   margin-top: 64px;
   font:
-    600 11px Manrope,
+    600 11px Paperlogy,
     sans-serif;
   letter-spacing: 0.12em;
   color: #657584;

@@ -1,7 +1,7 @@
 // Q&A 페이지의 제목·소개·질문·답변은 이 파일에서 수정하세요.
 export const qaPage = {
   label: "Q&A / NOTES",
-  title: "Questions & Answers",
+  title: "질문과 답변",
   description: "업무 경험에 대한 질문과 답변입니다.",
   documentTitle: "Q&A | 포트폴리오",
   backToHome: "BACK TO HOME ↑",
