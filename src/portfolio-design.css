@@ -109,7 +109,7 @@ body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 Paperlog
   height: 26px;
   margin: 8px auto 0;
   background: var(--accent);
-  animation: portfolio-scroll-line 2.8s ease-in-out 3;
+  animation: portfolio-scroll-line 2.8s ease-in-out infinite;
 }
 @keyframes portfolio-scroll-line {
   0%, 100% { clip-path: inset(0); opacity: 1; }
@@ -161,8 +161,8 @@ body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 Paperlog
 .all-works-page .all-works-label, .qa-page .qa-label, .work-detail .work-detail-back, .work-detail .work-detail-breadcrumb { color: var(--accent); font: 600 13px Paperlogy, sans-serif; letter-spacing: .09em; }
 .all-works-page h1, .qa-page .qa-intro h1, .work-detail h1 { margin: 8px 0 18px; font: 800 clamp(36px, 5.1vw, 68px)/1.12 Paperlogy, sans-serif; letter-spacing: -.045em; word-break: keep-all; }
 .all-works-page .all-works-layout, .all-works-page .all-works-list { display: block; }
-.all-works-page .all-works-filters { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-.all-works-page .all-works-filters button { font: 400 14px Paperlogy, sans-serif; color: var(--accent); background: transparent; border: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
+.all-works-page .all-works-filters { position: static; display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.all-works-page .all-works-filters button { flex: 0 0 auto; width: auto; border-radius: 0; font: 400 14px Paperlogy, sans-serif; color: var(--accent); background: transparent; border: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
 .all-works-page .all-works-filters button[aria-pressed="true"] { color: white; background: var(--accent); border-color: var(--accent); }
 .archive-row {
   display: grid;
@@ -213,3 +213,69 @@ a.archive-row:is(:hover, :focus-visible) strong { text-decoration: underline; te
   .archive-labels { display: none; }
 }
 
+
+/* Work detail masthead: title column and metadata rail. */
+.work-detail .work-editorial-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: 30px 36px;
+  align-items: start;
+  padding: 0;
+  margin-bottom: 48px;
+}
+.work-editorial-back { grid-column: 1 / -1; width: fit-content; }
+.work-editorial-copy { min-width: 0; }
+.work-editorial-project { margin: 0 0 12px; color: var(--accent); font-size: 13px; font-weight: 600; }
+.work-editorial-copy h1 { margin: 0 0 24px; font-size: clamp(36px, 4.2vw, 60px); }
+.work-editorial-copy .work-detail-summary { margin: 0; max-width: 650px; font-size: 18px; line-height: 1.8; }
+.work-editorial-intro .work-detail-meta {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+.work-editorial-intro .work-detail-meta > div { display: block; }
+.work-editorial-intro .work-detail-meta dt { margin: 0 0 5px; }
+.work-editorial-intro .work-detail-meta dd { font-size: 16px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .work-detail .work-editorial-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .work-editorial-copy .work-detail-summary { font-size: 16px; }
+  .work-editorial-intro .work-detail-meta { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+}
+
+/* Editorial type hierarchy shared by work and personal-project bodies. */
+.work-detail .work-detail-meta dt { font-weight: 400; }
+.work-detail .work-detail-meta dd { font-weight: 600; color: var(--ink); }
+.work-detail .work-markdown {
+  font-family: Paperlogy, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.9;
+}
+.work-detail .work-markdown h2 {
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.work-detail .work-markdown h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.work-detail .work-markdown h4 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.work-detail .work-markdown strong { font-weight: 700; }
+@media (max-width: 690px) {
+  .work-detail .work-markdown { font-size: 15px; }
+  .work-detail .work-markdown h3 { font-size: 19px; }
+  .work-detail .work-markdown h4 { font-size: 17px; }
+}

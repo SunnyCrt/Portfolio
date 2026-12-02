@@ -32,23 +32,13 @@ export default function WorkDetailPage({ route }: { route: string }) {
       <SiteHeader active="works" />
       <main className="work-detail">
         <div className="shell">
-          <header className="work-detail-intro">
-            <div className="work-detail-breadcrumb">
-              <a className="work-detail-back" href="#/works">
-                WORK ARCHIVE
-              </a>
-              <span aria-hidden="true"> / </span>
-              <span>{work.project}</span>
+          <header className="work-detail-intro work-editorial-intro">
+            <a className="work-detail-back work-editorial-back" href="#/works">작업 목록</a>
+            <div className="work-editorial-copy">
+              <p className="work-editorial-project">{work.project}</p>
+              <h1>{work.title}</h1>
+              {work.summary && <p className="work-detail-summary">{work.summary}</p>}
             </div>
-            <ul className="career-tags" aria-label="업무 유형">
-              {work.types.map((type) => (
-                <li key={type}>{type}</li>
-              ))}
-            </ul>
-            <h1>{work.title}</h1>
-            {work.summary && (
-              <p className="work-detail-summary">{work.summary}</p>
-            )}
             {!!work.details?.length && (
               <dl className="work-detail-meta">
                 {work.details.map((item, i) => (
